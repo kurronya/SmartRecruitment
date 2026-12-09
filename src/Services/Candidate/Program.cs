@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using SmartRecruitment.Application.Interfaces;
 using SmartRecruitment.Application.UseCases.Candidate.ChangeCandidateStatus;
@@ -30,13 +32,27 @@ if (app.Environment.IsDevelopment())
 }
 
 // Internal endpoints (/internal/*) are only meant for other services, never for the public.
-// When InternalApiKey is configured, callers must send it in the X-Internal-Key header.
+// Fail-closed: outside Development the key is mandatory and the service refuses to start without it.
 var internalKey = app.Configuration["InternalApiKey"];
+if (string.IsNullOrWhiteSpace(internalKey) && !app.Environment.IsDevelopment())
+    throw new InvalidOperationException("InternalApiKey must be configured outside the Development environment.");
+
+static bool IsKeyAccepted(string? expected, string? provided, bool isDevelopment)
+{
+    // Development without a configured key keeps working out of the box
+    if (string.IsNullOrEmpty(expected))
+        return isDevelopment;
+
+    // Constant-time comparison so the key cannot be guessed from response timing
+    return !string.IsNullOrEmpty(provided)
+        && CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(provided));
+}
+
 app.Use(async (context, next) =>
 {
-    if (!string.IsNullOrEmpty(internalKey)
-        && context.Request.Path.StartsWithSegments("/internal")
-        && context.Request.Headers["X-Internal-Key"] != internalKey)
+    if (context.Request.Path.StartsWithSegments("/internal")
+        && !IsKeyAccepted(internalKey, context.Request.Headers["X-Internal-Key"].ToString(), app.Environment.IsDevelopment()))
     {
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
         return;

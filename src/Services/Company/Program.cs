@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using SmartRecruitment.Application.Interfaces;
 using SmartRecruitment.Application.UseCases.Company.ApproveCompany;
@@ -32,13 +34,39 @@ if (app.Environment.IsDevelopment())
 }
 
 // Internal endpoints (/internal/*) are only meant for other services, never for the public.
-// When InternalApiKey is configured, callers must send it in the X-Internal-Key header.
+// Fail-closed: outside Development the keys are mandatory and the service refuses to start without them.
 var internalKey = app.Configuration["InternalApiKey"];
+if (string.IsNullOrWhiteSpace(internalKey) && !app.Environment.IsDevelopment())
+    throw new InvalidOperationException("InternalApiKey must be configured outside the Development environment.");
+
+// Admin endpoints (/internal/admin/*) have their own key so the Admin Service can be told apart from the other services
+var adminKey = app.Configuration["AdminApiKey"];
+if (string.IsNullOrWhiteSpace(adminKey) && !app.Environment.IsDevelopment())
+    throw new InvalidOperationException("AdminApiKey must be configured outside the Development environment.");
+
+static bool IsKeyAccepted(string? expected, string? provided, bool isDevelopment)
+{
+    // Development without a configured key keeps working out of the box
+    if (string.IsNullOrEmpty(expected))
+        return isDevelopment;
+
+    // Constant-time comparison so the key cannot be guessed from response timing
+    return !string.IsNullOrEmpty(provided)
+        && CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(provided));
+}
+
 app.Use(async (context, next) =>
 {
-    if (!string.IsNullOrEmpty(internalKey)
-        && context.Request.Path.StartsWithSegments("/internal")
-        && context.Request.Headers["X-Internal-Key"] != internalKey)
+    var path = context.Request.Path;
+    var isDevelopment = app.Environment.IsDevelopment();
+
+    var allowed = path.StartsWithSegments("/internal/admin")
+        ? IsKeyAccepted(adminKey, context.Request.Headers["X-Admin-Key"].ToString(), isDevelopment)
+        : !path.StartsWithSegments("/internal")
+            || IsKeyAccepted(internalKey, context.Request.Headers["X-Internal-Key"].ToString(), isDevelopment);
+
+    if (!allowed)
     {
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
         return;
