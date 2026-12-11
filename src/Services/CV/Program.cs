@@ -12,7 +12,8 @@ using SmartRecruitment.Infrastructure.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+    options.Filters.Add<SmartRecruitment.API.Filters.AIServiceExceptionFilter>());
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -21,14 +22,27 @@ builder.Services.AddDbContext<CVDbContext>(options =>
 
 builder.Services.AddScoped<ICVRepository, CVRepository>();
 
-// Temporary fake adapters - to be replaced by HTTP adapters calling the Python AI Service
-builder.Services.AddScoped<IEmbeddingService, FakeEmbeddingService>();
-builder.Services.AddScoped<ICVTextExtractor, FakeCVTextExtractor>();
+// Fail fast at startup instead of on the first request that needs the AI service
+var aiServiceUrl = builder.Configuration["AIService:BaseUrl"]
+    ?? throw new InvalidOperationException("Missing configuration value AIService:BaseUrl");
+
+// Adapters calling the Python AI Service (text extraction + embeddings)
+builder.Services.AddHttpClient<IEmbeddingService, HttpEmbeddingService>(client =>
+    ConfigureAIClient(client, aiServiceUrl, 60));
+builder.Services.AddHttpClient<ICVTextExtractor, HttpCVTextExtractor>(client =>
+    ConfigureAIClient(client, aiServiceUrl, 60));
 
 builder.Services.AddScoped<UploadCVHandler>();
 builder.Services.AddScoped<UpdateCVContentHandler>();
 builder.Services.AddScoped<FinalizeCVHandler>();
 builder.Services.AddScoped<GetFinalizedCVEmbeddingsHandler>();
+
+static void ConfigureAIClient(HttpClient client, string baseUrl, int timeoutSeconds)
+{
+    // Base address must end with '/' so relative paths like "extract-text" are appended correctly
+    client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
+    client.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
+}
 
 var app = builder.Build();
 
