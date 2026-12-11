@@ -19,7 +19,8 @@ using SmartRecruitment.Infrastructure.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+    options.Filters.Add<SmartRecruitment.API.Filters.AIServiceExceptionFilter>());
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -29,8 +30,13 @@ builder.Services.AddDbContext<RecruitmentDbContext>(options =>
 builder.Services.AddScoped<IJobDescriptionRepository, JobDescriptionRepository>();
 builder.Services.AddScoped<IInterviewRepository, InterviewRepository>();
 
-// Temporary fake adapter - to be replaced by an HTTP adapter calling the Python AI Service
-builder.Services.AddScoped<IEmbeddingService, FakeEmbeddingService>();
+// Fail fast at startup instead of on the first request that needs the AI service
+var aiServiceUrl = builder.Configuration["AIService:BaseUrl"]
+    ?? throw new InvalidOperationException("Missing configuration value AIService:BaseUrl");
+
+// Adapter calling the Python AI Service (embeddings for job descriptions)
+builder.Services.AddHttpClient<IEmbeddingService, HttpEmbeddingService>(client =>
+    ConfigureAIClient(client, aiServiceUrl, 30));
 
 // HTTP gateways to the services that own Candidate, Company and CV data
 builder.Services.AddHttpClient<ICandidateGateway, CandidateHttpGateway>(client =>
@@ -52,6 +58,13 @@ builder.Services.AddScoped<RecordInterviewResultHandler>();
 builder.Services.AddScoped<CancelInterviewHandler>();
 
 builder.Services.AddScoped<MatchCandidatesForJobDescriptionHandler>();
+
+static void ConfigureAIClient(HttpClient client, string baseUrl, int timeoutSeconds)
+{
+    // Base address must end with '/' so relative paths like "extract-text" are appended correctly
+    client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
+    client.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
+}
 
 static void ConfigureInternalClient(HttpClient client, IConfiguration configuration, string serviceName)
 {
