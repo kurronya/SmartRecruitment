@@ -51,9 +51,11 @@ def _extract_from_docx(file_content: bytes) -> str:
         else:
             for row in block.rows:
                 cells = []
+                seen_cells = []
                 for cell in row.cells:
                     text = cell.text.strip()
-                    if text and text not in cells:      # ô gộp bị lặp lại nhiều lần
+                    if text and cell._tc not in seen_cells:      # ô gộp bị lặp lại nhiều lần
+                        seen_cells.append(cell._tc)
                         cells.append(text)
                 if cells:
                     lines.append(" | ".join(cells))
