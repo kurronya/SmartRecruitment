@@ -1,0 +1,431 @@
+{
+ "python": [
+  "python"
+ ],
+ "java": [
+  "java"
+ ],
+ "javascript": [
+  "javascript",
+  "ecmascript",
+  "es6"
+ ],
+ "typescript": [
+  "typescript"
+ ],
+ "c#": [
+  "c#",
+  "csharp"
+ ],
+ "c++": [
+  "c++"
+ ],
+ "go": [
+  "golang"
+ ],
+ "rust": [
+  "rust"
+ ],
+ "php": [
+  "php"
+ ],
+ "ruby": [
+  "ruby"
+ ],
+ "kotlin": [
+  "kotlin"
+ ],
+ "swift": [
+  "swift"
+ ],
+ "scala": [
+  "scala"
+ ],
+ "sql": [
+  "sql",
+  "t-sql",
+  "pl/sql",
+  "plsql"
+ ],
+ "bash": [
+  "bash",
+  "shell script",
+  "shell scripting"
+ ],
+ "powershell": [
+  "powershell"
+ ],
+ "html": [
+  "html",
+  "html5"
+ ],
+ "css": [
+  "css",
+  "css3",
+  "sass",
+  "scss"
+ ],
+ ".net": [
+  ".net",
+  "dotnet",
+  ".net core",
+  "asp.net",
+  "asp.net core"
+ ],
+ "entity framework": [
+  "entity framework",
+  "ef core"
+ ],
+ "spring": [
+  "spring boot",
+  "spring framework",
+  "spring mvc",
+  "spring cloud"
+ ],
+ "hibernate": [
+  "hibernate"
+ ],
+ "django": [
+  "django"
+ ],
+ "flask": [
+  "flask"
+ ],
+ "fastapi": [
+  "fastapi"
+ ],
+ "laravel": [
+  "laravel"
+ ],
+ "ruby on rails": [
+  "ruby on rails"
+ ],
+ "node.js": [
+  "node.js",
+  "nodejs",
+  "node js"
+ ],
+ "express": [
+  "express.js",
+  "expressjs"
+ ],
+ "react": [
+  "react",
+  "react.js",
+  "reactjs"
+ ],
+ "angular": [
+  "angular",
+  "angularjs"
+ ],
+ "vue": [
+  "vue",
+  "vue.js",
+  "vuejs"
+ ],
+ "next.js": [
+  "next.js",
+  "nextjs"
+ ],
+ "jquery": [
+  "jquery"
+ ],
+ "bootstrap": [
+  "bootstrap"
+ ],
+ "tailwind": [
+  "tailwind",
+  "tailwindcss"
+ ],
+ "redux": [
+  "redux"
+ ],
+ "android": [
+  "android"
+ ],
+ "ios": [
+  "ios"
+ ],
+ "flutter": [
+  "flutter"
+ ],
+ "react native": [
+  "react native"
+ ],
+ "mysql": [
+  "mysql"
+ ],
+ "postgresql": [
+  "postgresql",
+  "postgres"
+ ],
+ "sql server": [
+  "sql server",
+  "mssql",
+  "ms sql"
+ ],
+ "oracle": [
+  "oracle"
+ ],
+ "mongodb": [
+  "mongodb",
+  "mongo"
+ ],
+ "redis": [
+  "redis"
+ ],
+ "elasticsearch": [
+  "elasticsearch",
+  "elastic search"
+ ],
+ "cassandra": [
+  "cassandra"
+ ],
+ "dynamodb": [
+  "dynamodb"
+ ],
+ "snowflake": [
+  "snowflake"
+ ],
+ "hadoop": [
+  "hadoop"
+ ],
+ "spark": [
+  "apache spark",
+  "pyspark",
+  "spark"
+ ],
+ "kafka": [
+  "kafka"
+ ],
+ "airflow": [
+  "airflow"
+ ],
+ "etl": [
+  "etl"
+ ],
+ "tableau": [
+  "tableau"
+ ],
+ "power bi": [
+  "power bi",
+  "powerbi"
+ ],
+ "pandas": [
+  "pandas"
+ ],
+ "numpy": [
+  "numpy"
+ ],
+ "scikit-learn": [
+  "scikit-learn",
+  "sklearn"
+ ],
+ "tensorflow": [
+  "tensorflow"
+ ],
+ "pytorch": [
+  "pytorch"
+ ],
+ "keras": [
+  "keras"
+ ],
+ "machine learning": [
+  "machine learning"
+ ],
+ "deep learning": [
+  "deep learning"
+ ],
+ "nlp": [
+  "nlp",
+  "natural language processing"
+ ],
+ "computer vision": [
+  "computer vision"
+ ],
+ "data analysis": [
+  "data analysis",
+  "data analytics"
+ ],
+ "data modeling": [
+  "data modeling",
+  "data modelling"
+ ],
+ "aws": [
+  "aws",
+  "amazon web services"
+ ],
+ "azure": [
+  "azure"
+ ],
+ "gcp": [
+  "gcp",
+  "google cloud"
+ ],
+ "docker": [
+  "docker"
+ ],
+ "kubernetes": [
+  "kubernetes",
+  "k8s"
+ ],
+ "terraform": [
+  "terraform"
+ ],
+ "ansible": [
+  "ansible"
+ ],
+ "jenkins": [
+  "jenkins"
+ ],
+ "ci/cd": [
+  "ci/cd",
+  "ci cd",
+  "continuous integration",
+  "continuous delivery",
+  "continuous deployment"
+ ],
+ "git": [
+  "git",
+  "github",
+  "gitlab",
+  "bitbucket"
+ ],
+ "linux": [
+  "linux",
+  "unix"
+ ],
+ "nginx": [
+  "nginx"
+ ],
+ "microservices": [
+  "microservices",
+  "microservice"
+ ],
+ "rest api": [
+  "rest",
+  "restful",
+  "rest api",
+  "restful api",
+  "rest apis"
+ ],
+ "graphql": [
+  "graphql"
+ ],
+ "grpc": [
+  "grpc"
+ ],
+ "oauth": [
+  "oauth",
+  "oauth2"
+ ],
+ "jwt": [
+  "jwt"
+ ],
+ "rabbitmq": [
+  "rabbitmq"
+ ],
+ "serverless": [
+  "serverless"
+ ],
+ "unit testing": [
+  "unit test",
+  "unit tests",
+  "unit testing"
+ ],
+ "selenium": [
+  "selenium"
+ ],
+ "junit": [
+  "junit"
+ ],
+ "pytest": [
+  "pytest"
+ ],
+ "cypress": [
+  "cypress"
+ ],
+ "jest": [
+  "jest"
+ ],
+ "test automation": [
+  "test automation",
+  "automated testing",
+  "automation testing"
+ ],
+ "qa": [
+  "qa",
+  "quality assurance"
+ ],
+ "postman": [
+  "postman"
+ ],
+ "jira": [
+  "jira"
+ ],
+ "agile": [
+  "agile"
+ ],
+ "scrum": [
+  "scrum"
+ ],
+ "kanban": [
+  "kanban"
+ ],
+ "cybersecurity": [
+  "cybersecurity",
+  "cyber security",
+  "information security"
+ ],
+ "penetration testing": [
+  "penetration testing",
+  "pentest",
+  "pen testing"
+ ],
+ "networking": [
+  "tcp/ip",
+  "networking",
+  "dns",
+  "vpn",
+  "routing and switching"
+ ],
+ "siem": [
+  "siem",
+  "splunk"
+ ],
+ "sap": [
+  "sap"
+ ],
+ "salesforce": [
+  "salesforce"
+ ],
+ "servicenow": [
+  "servicenow"
+ ],
+ "sharepoint": [
+  "sharepoint"
+ ],
+ "oop": [
+  "oop",
+  "object-oriented",
+  "object oriented"
+ ],
+ "design patterns": [
+  "design patterns",
+  "design pattern"
+ ],
+ "data structures": [
+  "data structures"
+ ],
+ "algorithms": [
+  "algorithms"
+ ],
+ "multithreading": [
+  "multithreading",
+  "multi-threading",
+  "concurrency"
+ ],
+ "system design": [
+  "system design"
+ ]
+}
