@@ -113,8 +113,8 @@ def scan_date_ranges(text: str, present_anchor: str = "today", today: Optional[d
             if sm and em:
                 s, e = sy + (sm - 1) / 12, ey + em / 12
             elif sm or em:
-                mm = sm or em
-                s, e = sy + (mm - 1) / 12, ey + (mm - 1) / 12
+                s = sy + (sm - 1) / 12 if sm else float(sy)
+                e = ey + em / 12 if em else ey + (sm - 1) / 12
             else:
                 s, e = float(sy), float(ey)
             dur = e - s
