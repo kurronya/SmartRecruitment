@@ -33,7 +33,15 @@ def _extract_from_pdf(file_content: bytes) -> str:
 def _iter_blocks(document):
     """Duyệt đoạn văn và bảng theo đúng thứ tự xuất hiện trong tài liệu."""
     for child in document.element.body.iterchildren():
-        if child.tag.endswith("}p"):
+        if child.tag.endswith("}sdt"):
+            content = next((item for item in child.iterchildren() if item.tag.endswith("}sdtContent")), None)
+            if content is not None:
+                for block in content.iterchildren():
+                    if block.tag.endswith("}p"):
+                        yield Paragraph(block, document)
+                    elif block.tag.endswith("}tbl"):
+                        yield Table(block, document)
+        elif child.tag.endswith("}p"):
             yield Paragraph(child, document)
         elif child.tag.endswith("}tbl"):
             yield Table(child, document)
