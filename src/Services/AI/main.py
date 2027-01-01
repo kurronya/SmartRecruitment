@@ -75,10 +75,11 @@ def health_check():
 
 @app.post("/extract-text", response_model=ExtractTextResponse, dependencies=[Depends(require_api_key)])
 async def extract_text_endpoint(file: UploadFile = File(...)):
-    content = await file.read()
+    max_upload_bytes = get_settings().max_upload_bytes
+    content = await file.read(max_upload_bytes + 1)
     if len(content) == 0:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
-    if len(content) > get_settings().max_upload_bytes:
+    if len(content) > max_upload_bytes:
         raise HTTPException(status_code=413, detail="Uploaded file is too large.")
     try:
         text = extract_text(content, file.filename or "")
